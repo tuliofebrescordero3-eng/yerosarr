@@ -1,0 +1,159 @@
+
+:root {
+    --primary: #482919;
+    --accent: #734f38;
+    --bg: #f0e4d8;
+    --white: #e4d4c6;
+    --text: #192531;
+
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* HEADER ESTILO PÓSTER */
+.main-header {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 4px solid var(--accent);
+}
+
+.header-badge {
+    background: var(--accent);
+    font-size: 2rem;
+    padding: 2px 10px;
+    border-radius: 5px;
+    letter-spacing: 2px;
+}
+
+.main-header h1 {
+    font-size: 2rem;
+    margin-top: 5px;
+    letter-spacing: -0.5px;
+}
+
+/* LAYOUT CENTRAL */
+.content-layout {
+    font-size: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    flex-grow: 1; /* Ocupa todo el espacio entre header y footer */
+    padding: 10px;
+    gap: 10px;
+    min-height: 0;
+
+}
+
+/* TARJETAS */
+.card {
+    background: var(--white);
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+}
+h2{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 2rem;
+}
+
+h3 {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 2rem;
+    color: var(--primary);
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 8px;
+    padding-bottom: 3px;
+    text-transform: uppercase;
+}
+
+p, li { font-size: 21px;; line-height: 1.5rem; font-family: Georgia, 'Times New Roman', Times, serif; }
+
+/* COLUMNAS */
+.col-left {
+    display: grid;
+    grid-template-rows: 1.2fr 1fr 1fr;
+    gap: 15px;
+}
+
+.col-right {
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 15px;
+}
+
+/* DETALLES ESPECÍFICOS */
+.photo-card {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #ad9984 0%, #523a2e 100%);
+    border: 1px solid #d4e8dd;
+    color: white;
+}
+.photo-card img{
+    width: 400px;
+    height: 400px;
+}
+
+.main-photo {
+    width: 200px;
+    height: 140px;
+    border-radius: 10px;
+    border: 3px solid var(--primary);
+    object-fit: cover;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Ajusta el tamaño según necesites */
+    gap: 15px; /* Espacio entre imágenes */
+}
+
+.gallery-grid img {
+    width: 100%;           /* Ocupa el ancho de la celda */
+    aspect-ratio: 1 / 1;    /* Fuerza a que la altura sea igual al ancho */
+    object-fit: cover;      /* Recorta la imagen para que llene el cuadrado sin deformarse */
+    object-position: center; /* Centra el recorte */
+    border-radius: 8px;     /* Opcional: para bordes suaves */
+}
+
+.relevance-card ul { padding-left: 18px; }
+
+/* FOOTER */
+.main-footer {
+    background: white;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.75rem;
+    color: #666;
+    border-top: 1px solid #47270c;
+}
+
+/* AJUSTE PARA PANTALLAS PEQUEÑAS */
+@media (max-height: 750px) {
+    .main-header h1 { font-size: 0.75rem; }
+    .card { padding: 8px; }
+    p, li { font-size: 1rem; }
+    .main-photo { width: 60px; height: 60px; }
+}
